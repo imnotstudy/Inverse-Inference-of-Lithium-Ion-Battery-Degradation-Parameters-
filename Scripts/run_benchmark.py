@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import importlib.util
 import logging
 import os
 from pathlib import Path
@@ -147,10 +148,30 @@ def build_stage_models(stages: list[dict[str, Any]]) -> list[Any]:
     return models
 
 
-def prepare_parameter_values(study: dict[str, Any], job: dict[str, Any]) -> Any:
+def load_parameter_values(parameter_file: str) -> Any:
     import pybamm
 
-    params = pybamm.ParameterValues(study["parameter_values"])
+    parameter_path = resolve_path(repo_root(), parameter_file).resolve()
+    if not parameter_path.is_file():
+        raise FileNotFoundError(f"Parameter set file not found: {parameter_path}")
+
+    spec = importlib.util.spec_from_file_location("study_parameter_values", parameter_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Unable to load parameter set file: {parameter_path}")
+
+    parameter_module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(parameter_module)
+    get_parameter_values = getattr(parameter_module, "get_parameter_values", None)
+    if not callable(get_parameter_values):
+        raise AttributeError(
+            f"Parameter set file must define get_parameter_values(): {parameter_path}"
+        )
+
+    return pybamm.ParameterValues(get_parameter_values())
+
+
+def prepare_parameter_values(study: dict[str, Any], job: dict[str, Any]) -> Any:
+    params = load_parameter_values(study["parameter_values_file"])
     for name, value in study.get("baseline_parameters", {}).items():
         params[name] = value
 

@@ -22,8 +22,8 @@ solver:
 
 study:
   pybamm_log_level: NOTICE
-  # Prada2013 is for LFP cells, which are more likely to show SEI growth and lithium plating than NMC cells.
-  parameter_values: Prada2013
+  # This local Prada2013 parameter set was tuned to better fit the MATR dataset.
+  parameter_values_file: parameters/Prada2013.py
   required_columns:
     - id
     - sei
