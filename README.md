@@ -52,8 +52,8 @@ Running the benchmark writes outputs under `results/benchmark/`:
 
 The PyBaMM-generated dataset used for this study can be found in the `PybaMM-dataset/` folder.
 
-## Citation
+## Reference
 
-Please cite:
+Please cite the following work:
 
-Zheng, C., Lai, P., Zeng, M. *et al.* Inverse inference of lithium-ion battery degradation parameters via physical modeling and data-driven machine learning. *npj Comput Mater* (2026). [https://doi.org/10.1038/s41524-026-02250-3](https://doi.org/10.1038/s41524-026-02250-3)
+> Zheng, C., Lai, P., Zeng, M. *et al.* Inverse inference of lithium-ion battery degradation parameters via physical modeling and data-driven machine learning. *npj Comput Mater* (2026). [https://doi.org/10.1038/s41524-026-02250-3](https://doi.org/10.1038/s41524-026-02250-3)
